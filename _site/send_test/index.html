@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Travel Sheet Send Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+  /* One narrow column, phone first: what this is, two fields, the numbers, one big send button. */
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface-2:#eef1ec; --ink:#1a201b; --muted:#5d6b60;
+    --line:#d3dbd2; --accent:#2c5f2d; --accent-ink:#ffffff; --accent-soft:#e2ede1; --warn:#9a5a00;
+    --disp:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#12160f; --surface:#1b211a; --surface-2:#232a21; --ink:#e8ece6; --muted:#9aa79b;
+    --line:#333c31; --accent:#6ab56a; --accent-ink:#0f140d; --accent-soft:#243021; --warn:#e0a049; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#12160f; --surface:#1b211a; --surface-2:#232a21; --ink:#e8ece6; --muted:#9aa79b;
+    --line:#333c31; --accent:#6ab56a; --accent-ink:#0f140d; --accent-soft:#243021; --warn:#e0a049; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding-block:16px 40px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+    display:flex;flex-direction:column;gap:14px}
+  h1{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:.01em;margin:0;color:var(--accent);text-wrap:balance}
+  h2{font-family:var(--disp);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0}
+  p{margin:0}
+  .lead{color:var(--muted)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  label{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;min-height:44px}
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+  @media (max-width:420px){.two{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--surface-2);border-radius:9px;padding:9px 10px;min-width:0}
+  .stat b{display:block;font-family:var(--disp);font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+    font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0}
+  .send[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .btn{min-height:44px;border-radius:10px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);
+    font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:0 14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .addr{font-family:var(--mono);font-size:14px;user-select:all;word-break:break-all}
+  .hint{font-size:13px;color:var(--muted)}
+  .warn{color:var(--warn);font-size:14px}
+  ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+  details summary{cursor:pointer;font-family:var(--disp);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+  pre{font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-all;background:var(--surface-2);border-radius:9px;padding:10px;margin:8px 0 0;max-height:320px;overflow:auto}
+  @media (prefers-reduced-motion:no-preference){.send{transition:opacity .2s}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1>Travel sheet send test</h1>
+    <p class="lead">Checks that a very long visit gets from your phone to the LVR mailbox in one piece. Nothing here is a real visit or a real charge.</p>
+  </header>
+
+  <section>
+    <h2>Who is testing</h2>
+    <div class="field"><label for="initials">Your initials</label>
+      <input type="text" id="initials" autocomplete="off" autocapitalize="characters" maxlength="4" placeholder="NS"></div>
+  </section>
+
+  <section>
+    <h2>The test visit</h2>
+    <p>Twice the longest invoice LVR has ever sent (<span id="src"></span>): every line listed two times, plus notes as long as all its line notes put together.</p>
+    <div class="stats">
+      <div class="stat"><b id="nLines">0</b><span>charge lines</span></div>
+      <div class="stat"><b id="nChars">0</b><span>characters</span></div>
+      <div class="stat"><b id="nLink">0</b><span>email link length</span></div>
+    </div>
+    <details><summary>Show the email</summary><pre id="preview"></pre></details>
+  </section>
+
+  <section>
+    <h2>Send it</h2>
+    <a class="send" id="sendLink" href="#" aria-disabled="true">Email the visit</a>
+    <p class="hint" id="sendHint">Type your initials first.</p>
+    <p>If the email doesn't open, or opens cut off, send the visit as a file instead. Pick your mail app, then put this in the To line:</p>
+    <p class="addr">livestockvets@gmail.com</p>
+    <div class="row">
+      <button class="btn" type="button" id="shareBtn">Share as file</button>
+      <button class="btn" type="button" id="copyBtn">Copy text</button>
+      <span class="hint" id="altMsg"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Steps</h2>
+    <ol>
+      <li>Type your initials.</li>
+      <li>Tap <b>Email the visit</b>. Your mail app should open with the subject and a long message filled in.</li>
+      <li>Scroll to the bottom. The last line should read <b id="endLine">END LVR VISIT</b>.</li>
+      <li>Tap Send.</li>
+      <li>Then try <b>Share as file</b> the same way, so we know the backup works too.</li>
+      <li>Tell Nora what happened with each.</li>
+    </ol>
+    <p class="hint">Claude then reads what arrived and checks every line came through unchanged.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SRC = {"source_doc": "INS-386", "n_lines": 83, "lines": [{"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1551", "item": "Bute Injectable (Phenylbutazone 20%)", "qty": 9, "unit_price": 0.7389, "desc_chars": 36}, {"item_id": "1552", "item": "Tetanus Toxoid (equine dose)", "qty": 1, "unit_price": 14, "desc_chars": 28}, {"item_id": "1432", "item": "BioMycin 200 mg/ml (oxytetracycline) per ml", "qty": 25, "unit_price": 0.16, "desc_chars": 43}, {"item_id": "1491", "item": "Treatment Time - Level 1", "qty": 1, "unit_price": 95, "desc_chars": 14}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.5, "unit_price": 20.68, "desc_chars": 53}, {"item_id": "1553", "item": "ToMorrow Tube (Cephapirin 300 mg)", "qty": 1, "unit_price": 4.63, "desc_chars": 33}, {"item_id": "1452", "item": "Standard White Porous Tape Roll", "qty": 1, "unit_price": 7.5, "desc_chars": 31}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 1, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1335", "item": "Butorphanol (10 mg/ml), 1 ml", "qty": 0.5, "unit_price": 19.1, "desc_chars": 28}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 2, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1342", "item": "Physical Exam - Brief", "qty": 1, "unit_price": 15, "desc_chars": 21}, {"item_id": "1625", "item": "Doxycycline Tablets (100 mg) - 500 ct bottle", "qty": 1, "unit_price": 36, "desc_chars": 44}, {"item_id": "1630", "item": "Bandage Level 1", "qty": 1, "unit_price": 30, "desc_chars": 15}, {"item_id": "1624", "item": "Silver Sulfadiazine Cream (1% SSD), price per oz", "qty": 1, "unit_price": 12.42, "desc_chars": 48}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1466", "item": "Animalintex Poultice Pad, 8\" x 16\"", "qty": 1, "unit_price": 9.91, "desc_chars": 34}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1551", "item": "Bute Injectable (Phenylbutazone 20%)", "qty": 5, "unit_price": 1.05, "desc_chars": 36}, {"item_id": "1465", "item": "Animalintex Hoof Poultice, Pre-Cut Hoof Shape (price per unit)", "qty": 1, "unit_price": 4.18, "desc_chars": 62}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 3, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1555", "item": "Brown Gauze, Non-Sterile, Latex-Free, 6\" x 5yd (price per unit)", "qty": 1, "unit_price": 1, "desc_chars": 63}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 1, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1468", "item": "Bandage Change", "qty": 1, "unit_price": 30, "desc_chars": 14}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.4, "unit_price": 20.675, "desc_chars": 53}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 3, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1466", "item": "Animalintex Poultice Pad, 8\" x 16\"", "qty": 1, "unit_price": 9.91, "desc_chars": 34}, {"item_id": "1465", "item": "Animalintex Hoof Poultice, Pre-Cut Hoof Shape (price per unit)", "qty": 1, "unit_price": 4.18, "desc_chars": 62}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 3, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1452", "item": "Standard White Porous Tape Roll", "qty": 1, "unit_price": 7.5, "desc_chars": 31}, {"item_id": "1555", "item": "Brown Gauze, Non-Sterile, Latex-Free, 6\" x 5yd (price per unit)", "qty": 2, "unit_price": 1, "desc_chars": 63}, {"item_id": "1468", "item": "Bandage Change", "qty": 1, "unit_price": 30, "desc_chars": 14}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.4, "unit_price": 20.675, "desc_chars": 53}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1468", "item": "Bandage Change", "qty": 1, "unit_price": 30, "desc_chars": 14}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 3, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1466", "item": "Animalintex Poultice Pad, 8\" x 16\"", "qty": 1, "unit_price": 9.91, "desc_chars": 34}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1465", "item": "Animalintex Hoof Poultice, Pre-Cut Hoof Shape (price per unit)", "qty": 1, "unit_price": 4.18, "desc_chars": 62}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 3, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.4, "unit_price": 20.675, "desc_chars": 53}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1418", "item": "Penicillin G Procaine (300,000 IU/ml), 1 ml", "qty": 35, "unit_price": 0.21, "desc_chars": 43}, {"item_id": "1668", "item": "Gentamicin 100mg/ml, 1 ml", "qty": 28, "unit_price": 3.15, "desc_chars": 25}, {"item_id": "1551", "item": "Bute Injectable (Phenylbutazone 20%)", "qty": 9, "unit_price": 0.7389, "desc_chars": 36}, {"item_id": "1468", "item": "Bandage Change", "qty": 1, "unit_price": 30, "desc_chars": 14}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 3, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 3, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1466", "item": "Animalintex Poultice Pad, 8\" x 16\"", "qty": 1, "unit_price": 9.91, "desc_chars": 34}, {"item_id": "1555", "item": "Brown Gauze, Non-Sterile, Latex-Free, 6\" x 5yd (price per unit)", "qty": 1, "unit_price": 1, "desc_chars": 63}, {"item_id": "1452", "item": "Standard White Porous Tape Roll", "qty": 1, "unit_price": 7.5, "desc_chars": 31}, {"item_id": "1465", "item": "Animalintex Hoof Poultice, Pre-Cut Hoof Shape (price per unit)", "qty": 1, "unit_price": 4.18, "desc_chars": 62}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.4, "unit_price": 20.675, "desc_chars": 53}, {"item_id": "1418", "item": "Penicillin G Procaine (300,000 IU/ml), 1 ml", "qty": 35, "unit_price": 0.21, "desc_chars": 43}, {"item_id": "1668", "item": "Gentamicin 100mg/ml, 1 ml", "qty": 28, "unit_price": 3.15, "desc_chars": 25}, {"item_id": "1551", "item": "Bute Injectable (Phenylbutazone 20%)", "qty": 9, "unit_price": 0.7389, "desc_chars": 36}, {"item_id": "1468", "item": "Bandage Change", "qty": 1, "unit_price": 30, "desc_chars": 14}, {"item_id": "1384", "item": "Specialist Cotton Blend Cast Padding, 4\" x 4yd (price per unit)", "qty": 3, "unit_price": 1.73, "desc_chars": 63}, {"item_id": "1381", "item": "Tape co Flex 4\" (Vet Wrap)", "qty": 3, "unit_price": 1.4, "desc_chars": 26}, {"item_id": "1466", "item": "Animalintex Poultice Pad, 8\" x 16\"", "qty": 1, "unit_price": 9.91, "desc_chars": 34}, {"item_id": "1382", "item": "Lightplast Pro-Athletic Elastic Adhesive Tape, White, 3\" x 5yd (price per unit)", "qty": 1, "unit_price": 7.13, "desc_chars": 79}, {"item_id": "1452", "item": "Standard White Porous Tape Roll", "qty": 1, "unit_price": 7.5, "desc_chars": 31}, {"item_id": "1465", "item": "Animalintex Hoof Poultice, Pre-Cut Hoof Shape (price per unit)", "qty": 1, "unit_price": 4.18, "desc_chars": 62}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1467", "item": "Dormosedan (Detomidine Hydrochloride), 1 ml (10mg/mL)", "qty": 0.4, "unit_price": 20.675, "desc_chars": 53}, {"item_id": "1355", "item": "IV Injection", "qty": 1, "unit_price": 12, "desc_chars": 12}, {"item_id": "1418", "item": "Penicillin G Procaine (300,000 IU/ml), 1 ml", "qty": 35, "unit_price": 0.21, "desc_chars": 43}, {"item_id": "1668", "item": "Gentamicin 100mg/ml, 1 ml", "qty": 28, "unit_price": 3.15, "desc_chars": 25}, {"item_id": "1551", "item": "Bute Injectable (Phenylbutazone 20%)", "qty": 9, "unit_price": 0.7389, "desc_chars": 36}, {"item_id": "1340", "item": "Farm Call", "qty": 1, "unit_price": 58, "desc_chars": 9}, {"item_id": "1342", "item": "Physical Exam - Brief", "qty": 1, "unit_price": 15, "desc_chars": 21}, {"item_id": "1469", "item": "Uniprim Powder for Horses (Trimethoprim and Sulfadiazine), 200gm container", "qty": 1, "unit_price": 23.89, "desc_chars": 74}, {"item_id": "1432", "item": "BioMycin 200 mg/ml (oxytetracycline) per ml", "qty": 30, "unit_price": 0.16, "desc_chars": 43}]};
+  var TO = "livestockvets@gmail.com";
+  var FILLER = "Test note: animal checked at the chute, findings recorded, nothing unusual seen. ";
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return ("0"+n).slice(-2); }
+  function fill(n){ var s=""; while(s.length<n) s+=FILLER; return s.slice(0,n); }
+  // Prices print at 2 decimals, or up to 5 when the price carries more (a fraction-of-a-cent mL price).
+  function price(p){ var t=p.toFixed(5).replace(/0+$/,""); return t.split(".")[1].length<2 ? p.toFixed(2) : t; }
+
+  // The visit as plain text: what staff see is what the office scripts read.
+  // One charge per line: <qty> x [<QuickBooks item id>] <item name> @ <unit price>
+  function build(){
+    var initials=$("initials").value.trim().toUpperCase().replace(/[^A-Z]/g,"");
+    var now=new Date();
+    var day=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    var visitId=(initials||"XX")+"-"+day.replace(/-/g,"")+"-"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
+    var lines=SRC.lines.concat(SRC.lines);
+    var noteChars=2*SRC.lines.reduce(function(a,l){ return a+l.desc_chars; },0);
+    var total=0;
+    var L=["LVR VISIT v1","Visit: "+visitId,"Date: "+day,"Staff: "+(initials||"?"),
+      "Client: [none] SEND TEST (not a client)","Animal: [new] Herd | Test herd | Bovine | 120 head",
+      "Type: Herd work","","Charges:"];
+    lines.forEach(function(l){ total+=l.qty*l.unit_price; L.push(l.qty+" x ["+l.item_id+"] "+l.item+" @ "+price(l.unit_price)); });
+    L.push("Total: "+total.toFixed(2),"","Notes:",fill(noteChars),"","END LVR VISIT ("+lines.length+" charges)");
+    var body=L.join("\n");
+    var subject="LVR send test - "+(initials||"XX");
+    var href="mailto:"+TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body.replace(/\n/g,"\r\n"));
+    return {ready:!!initials, id:visitId, subject:subject, body:body, href:href, lines:lines.length};
+  }
+
+  function render(){
+    var b=build();
+    $("nLines").textContent=b.lines;
+    $("nChars").textContent=b.body.length.toLocaleString();
+    $("nLink").textContent=b.href.length.toLocaleString();
+    $("endLine").textContent="END LVR VISIT ("+b.lines+" charges)";
+    $("preview").textContent="Subject: "+b.subject+"\n\n"+b.body;
+    var a=$("sendLink");
+    a.setAttribute("href", b.ready? b.href : "#");
+    a.setAttribute("aria-disabled", b.ready? "false":"true");
+    $("sendHint").textContent= b.ready? "Opens your mail app. It may take a few seconds with a message this long." : "Type your initials first.";
+    try{ localStorage.setItem("lvr_send_test", JSON.stringify({i:$("initials").value})); }catch(e){}
+  }
+
+  function msg(t){ $("altMsg").textContent=t; }
+  $("src").textContent=SRC.source_doc+", "+SRC.n_lines+" lines";
+  try{ var saved=JSON.parse(localStorage.getItem("lvr_send_test")||"{}"); if(saved.i)$("initials").value=saved.i; }catch(e){}
+  $("initials").addEventListener("input", render);
+  // Rebuild at the moment of tapping so the visit id carries the send time.
+  $("sendLink").addEventListener("click", function(){ var b=build(); if(b.ready) this.setAttribute("href", b.href); });
+  $("shareBtn").addEventListener("click", function(){
+    var b=build();
+    if(!b.ready){ msg("Type your initials first."); return; }
+    var file=new File([b.body.replace(/\n/g,"\r\n")], "LVR visit "+b.id+".txt", {type:"text/plain"});
+    if(!(navigator.canShare && navigator.canShare({files:[file]}))){ msg("This phone can't share files from the browser. Use Copy text instead."); return; }
+    navigator.share({files:[file], title:b.subject}).then(function(){ msg("Shared. Put livestockvets@gmail.com in the To line before sending."); },
+      function(e){ msg(e && e.name==="AbortError" ? "Cancelled." : "Sharing didn't work here. Use Copy text instead."); });
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var b=build(), text="Subject: "+b.subject+"\n\n"+b.body;
+    function fallback(){ var p=$("preview"); p.parentNode.open=true; var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r); msg("Selected below: use your phone's Copy."); }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ msg("Copied. Paste into a new email to livestockvets@gmail.com."); }, fallback); else fallback();
+  });
+  render();
+})();
+</script>
+
+</html>
